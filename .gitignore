@@ -7,3 +7,5 @@
 artwork.html
 assets/js/artwork.js
 page.js.tmp
+.vercel
+.env*

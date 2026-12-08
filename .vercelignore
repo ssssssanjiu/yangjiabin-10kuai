@@ -5,3 +5,6 @@ artwork.html
 assets/js/artwork.js
 page.js.tmp
 dev-server.py
+.env
+.env*.local
+.vercel

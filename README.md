@@ -2,6 +2,9 @@
 
 一个纯静态的提案网站，横屏投影用。不需要构建，也没有依赖。
 
+- 线上地址：https://yangjiabin-10kuai.vercel.app/
+- 代码仓库（公开）：https://github.com/ssssssanjiu/yangjiabin-10kuai
+
 - **index.html（首页）**：标题「歌手 / 出道计划」逐字手写出来，随后一叠 3D 画布从右侧滑入，沿对角线匀速漂移（约 4 秒一张）。
   - 滚轮、拖动、方向键都能翻动画布，松手后很快接着漂移。
   - 每块画布对应提案的一页：正面是按那页内容画的画面（`paint.js` 里的 SCENES），背面写页码和标题。
@@ -75,6 +78,24 @@ python3 dev-server.py
 ```
 
 打开 http://localhost:5173/ 。这个服务器关掉了缓存，改动文件后已打开的页面会自动刷新（`live.js`，只在本机生效）。歌曲频谱需要通过这个服务器打开，直接双击 html 文件时不显示。
+
+## 更新线上版本
+
+改完文件后，先推到 GitHub：
+
+```bash
+git add -A && git commit -m "更新提案" && git push
+```
+
+再在本文件夹里发布到 Vercel（项目 `yangjiabin-10kuai`，已关联）：
+
+```bash
+npx vercel deploy --prod
+```
+
+- 想改成「推送到 GitHub 就自动上线」：在 Vercel 项目的 Settings → Git 里连接这个仓库，或在本文件夹运行 `npx vercel git connect`。
+- `.vercelignore` 和 `.gitignore` 排除了本机文件和用不到的旧文件（`artwork.html`、`assets/js/artwork.js`、`page.js.tmp`），它们不会公开。
+- `assets/media/live.mp4` 约 59 MB，GitHub 会提示文件偏大，但能正常推送；超过 100 MB 就推不上去了，到时需要先压缩。
 
 ## 文件
 
