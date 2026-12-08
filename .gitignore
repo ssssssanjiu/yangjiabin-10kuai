@@ -1,0 +1,9 @@
+# local only
+.claude/
+.vercel/
+.DS_Store
+
+# leftovers, not part of the site
+artwork.html
+assets/js/artwork.js
+page.js.tmp
